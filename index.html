@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -17,7 +17,7 @@ a{background:#24242b;color:#eee;padding:13px 14px;border-radius:10px;text-decora
 [hidden]{display:none!important}
 </style>
 <h1>Personal notes</h1>
-<form id="f"><input id="pw" type="password" required autocomplete="off" aria-label="Password" placeholder="Password"><button>Buksan</button></form>
+<form id="f"><input id="pw" type="password" required autocomplete="off" aria-label="Password" placeholder="Password"><button>Open</button></form>
 <p id="msg" role="status"></p>
 <main id="out"></main>
 <script>
@@ -50,12 +50,12 @@ function show(text) {
 $('f').onsubmit = async e => {
   e.preventDefault();
   const d = location.hash.slice(1);
-  if (!/^[A-Za-z0-9_-]{60,20000}$/.test(d)) return say('Kulang ang link. Buksan ang buong link na ibinigay sa iyo.');
-  if (!('DecompressionStream' in window)) return say('Masyadong luma ang browser na ito. I-update ang iPhone o ang Chrome.');
-  say('Binubuksan...');
+  if (!/^[A-Za-z0-9_-]{60,20000}$/.test(d)) return say('The link is incomplete. Open the full link.');
+  if (!('DecompressionStream' in window)) return say('This browser is too old. Update the iPhone or Chrome.');
+  say('Opening...');
   let q;
-  try { q = await unseal(d, $('pw').value); } catch { say('Mali ang password.'); $('pw').select(); return; }
-  try { show(q); } catch { return say('Hindi mabasa ang listahan sa link.'); }
+  try { q = await unseal(d, $('pw').value); } catch { say('Wrong password.'); $('pw').select(); return; }
+  try { show(q); } catch { return say('The list in this link could not be read.'); }
   $('pw').value = ''; $('f').hidden = true; say('');
 };
 </script>
